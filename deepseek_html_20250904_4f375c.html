@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECPCH - Inicio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Incluir Bootstrap si se desea, pero aquí haremos propio -->
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="TECPCH">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.php">Inicio</a></li>
+                <li class="submenu">
+                    <a href="servicios.php">Servicios</a>
+                    <ul>
+                        <li><a href="servicios.php#soporte">Soporte</a></li>
+                        <li><a href="servicios.php#instalacion">Instalación</a></li>
+                        <li><a href="servicios.php#asesoria">Asesoría</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="productos.php">Productos</a>
+                    <ul>
+                        <?php
+                        // Incluir conexión
+                        include 'conexion.php';
+                        $sql = "SELECT * FROM categorias";
+                        $result = $conexion->query($sql);
+                        if ($result->num_rows > 0) {
+                            while($row = $result->fetch_assoc()) {
+                                echo '<li><a href="productos.php?categoria=' . $row['id'] . '">' . $row['nombre'] . '</a></li>';
+                            }
+                        }
+                        ?>
+                    </ul>
+                </li>
+                <li><a href="contacto.php">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <!-- Carrusel de imágenes -->
+            <div class="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="banner1.jpg" alt="Oferta 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="banner2.jpg" alt="Oferta 2">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="banner3.jpg" alt="Servicio 1">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2>Bienvenidos a TECPCH</h2>
+            <p>Somos una empresa dedicada a la venta de productos tecnológicos y servicios de calidad.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 TECPCH. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Botón de WhatsApp flotante -->
+    <a href="https://wa.me/51987654321?text=Hola,%20estoy%20interesado%20en%20sus%20productos." class="whatsapp-float" target="_blank">
+        <img src="whatsapp-icon.png" alt="WhatsApp">
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

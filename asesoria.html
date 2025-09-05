@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesoría - TECPCH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Todos los estilos generales de la página de soporte */
+        /* Se mantienen los mismos estilos para coherencia */
+        
+       * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: #1a365d;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #4cc2ff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            position: relative;
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 5px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #4cc2ff;
+        }
+        
+        .submenu {
+            display: none;
+            position: absolute;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            top: 100%;
+            left: 0;
+        }
+        
+        .submenu li {
+            margin: 0;
+            width: 100%;
+        }
+        
+        .submenu a {
+            color: #333;
+            display: block;
+            padding: 10px 15px;
+        }
+        
+        .submenu a:hover {
+            background-color: #f0f5ff;
+            color: #1a365d;
+        }
+        
+        li:hover > .submenu {
+            display: block;
+        }
+        
+        /* Secciones */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #1a365d;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: #4cc2ff;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Servicio Detallado */
+        .service-detail {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-header {
+            background-color: #1a365d;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-header i {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: #4cc2ff;
+        }
+        
+        .service-body {
+            padding: 25px;
+        }
+        
+        .service-body h3 {
+            color: #1a365d;
+            margin-bottom: 15px;
+        }
+        
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            background-color: #f0f5ff;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4cc2ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 0;
+            background-color: #f0f5ff;
+            margin-bottom: 30px;
+        }
+        
+        .breadcrumb-content {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb-item {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb-item:not(:last-child)::after {
+            content: '>';
+            margin-left: 10px;
+            color: #666;
+        }
+        
+        .breadcrumb-item a {
+            color: #4cc2ff;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: #666;
+        }
+        
+        /* Formulario de solicitud */
+        .request-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background-color: #1a365d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background-color: #4cc2ff;
+        }
+        
+        /* WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a365d;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #4cc2ff;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #4cc2ff;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #4cc2ff;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .service-features {
+                grid-template-columns: 1fr;
+            }
+        }
+         .pricing-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-header {
+            background-color: #1a365d;
+            color: white;
+            padding: 20px;
+        }
+        
+        .pricing-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .pricing-features {
+            padding: 20px;
+        }
+        
+        .pricing-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f5ff;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-button {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación (igual al de soporte.html) -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-laptop-code logo-icon"></i>
+                <h1>TECPCH</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li>
+                        <a href="servicios.html">Servicios</a>
+                        <ul class="submenu">
+                            <li><a href="soporte.html">Soporte Técnico</a></li>
+                            <li><a href="instalacion.html">Instalación</a></li>
+                            <li><a href="asesoria.html">Asesoría</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="productos.html">Productos</a>
+                        <ul class="submenu">
+                            <li><a href="productos.html#componentes">Componentes</a></li>
+                            <li><a href="productos.html#pc">PC</a></li>
+                            <li><a href="productos.html#laptops">Laptops</a></li>
+                            <li><a href="productos.html#perifericos">Periféricos</a></li>
+                            <li><a href="productos.html#impresoras">Impresoras</a></li>
+                            <li><a href="productos.html#suministros">Suministros</a></li>
+                            <li><a href="productos.html#redes">Redes</a></li>
+                            <li><a href="productos.html#monitores">Monitores</a></li>
+                            <li><a href="productos.html#licencias">Licencias</a></li>
+                            <li><a href="productos.html#smartphone">Smartphone</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-content">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="servicios.html">Servicios</a></li>
+                <li class="breadcrumb-item active">Asesoría</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sección de Servicio -->
+    <section id="asesoria">
+        <div class="container">
+            <div class="section-title">
+                <h2>Asesoría Tecnológica</h2>
+                <p>Te ayudamos a tomar las mejores decisiones tecnológicas</p>
+            </div>
+
+            <div class="service-detail">
+                <div class="service-header">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h2>Asesoría Especializada</h2>
+                </div>
+                <div class="service-body">
+                    <p>Te ayudamos a tomar las mejores decisiones tecnológicas según tus necesidades y presupuesto. Nuestros expertos analizarán tus requerimientos y te recomendarán la solución ideal para tu hogar o empresa.</p>
+                    
+                    <h3>Nuestros servicios de asesoría:</h3>
+                    <div class="service-features">
+                        <div class="feature">
+                            <h4><i class="fas fa-laptop"></i> Asesoría en Hardware</h4>
+                            <p>Te recomendamos los componentes ideales según el uso que darás a tu equipo.</p>
+                        </div>
+                        <div class="feature">
+                            <h4><i class="fas fa-cloud"></i> Soluciones en la Nube</h4>
+                            <p>Te asesoramos en la migración e implementación de servicios cloud.</p>
+                        </div>
+                        <div class="feature">
+                            <h4><i class="fas fa-shield-alt"></i> Seguridad Informática</h4>
+                            <p>Evaluamos tus vulnerabilidades y recomendamos soluciones de seguridad.</p>
+                        </div>
+                        <div class="feature">
+                            <h4><i class="fas fa-chart-line"></i> Optimización de Recursos</h4>
+                            <p>Analizamos tu infraestructura actual y sugerimos mejoras de rendimiento.</p>
+                        </div>
+                        <div class="feature">
+                            <h4><i class="fas fa-shopping-cart"></i> Planes de Adquisición</h4>
+                            <p>Te ayudamos a planificar la compra de equipos y tecnología.</p>
+                        </div>
+                        <div class="feature">
+                            <h4><i class="fas fa-mobile-alt"></i> Transformación Digital</h4>
+                            <p>Asesoramos a empresas en procesos de transformación digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabla de precios -->
+            <h3 style="text-align: center; margin-top: 40px;">Nuestros Planes de Asesoría</h3>
+            <div class="pricing-table">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Asesoría Básica</h3>
+                    </div>
+                    <div class="pricing-price">
+                        S/ 150<span>/sesión</span>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>1 hora de consultoría</li>
+                            <li>Análisis de necesidades</li>
+                            <li>Recomendaciones generales</li>
+                            <li>Informe básico</li>
+                            <li>Soporte por email (7 días)</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-button">
+                        <a href="https://wa.me/51987654321?text=Me%20interesa%20la%20Asesoría%20Básica" class="btn-submit">Contratar Ahora</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Asesoría Avanzada</h3>
+                    </div>
+                    <div class="pricing-price">
+                        S/ 350<span>/paquete</span>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>3 horas de consultoría</li>
+                            <li>Análisis profundo de necesidades</li>
+                            <li>Plan personalizado</li>
+                            <li>Informe detallado</li>
+                            <li>Soporte prioritario (15 días)</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-button">
+                        <a href="https://wa.me/51987654321?text=Me%20interesa%20la%20Asesoría%20Avanzada" class="btn-submit">Contratar Ahora</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Asesoría Empresarial</h3>
+                    </div>
+                    <div class="pricing-price">
+                        S/ 800<span>/proyecto</span>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>Consultoría completa</li>
+                            <li>Análisis de infraestructura</li>
+                            <li>Plan estratégico tecnológico</li>
+                            <li>Informe ejecutivo</li>
+                            <li>Soporte premium (30 días)</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-button">
+                        <a href="https://wa.me/51987654321?text=Me%20interesa%20la%20Asesoría%20Empresarial" class="btn-submit">Contratar Ahora</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulario de solicitud -->
+            <div class="request-form">
+                <h3>Solicita Asesoría Personalizada</h3>
+                <form action="procesar_solicitud.php" method="POST">
+                    <input type="hidden" name="servicio" value="asesoria">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo_asesoria">Tipo de asesoría requerida</label>
+                        <select id="tipo_asesoria" name="tipo_asesoria" class="form-control" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="hardware">Selección de hardware</option>
+                            <option value="software">Selección de software</option>
+                            <option value="redes">Infraestructura de redes</option>
+                            <option value="seguridad">Seguridad informática</option>
+                            <option value="cloud">Soluciones en la nube</option>
+                            <option value="transformacion">Transformación digital</option>
+                            <option value="otros">Otra asesoría</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ambito">Ámbito</label>
+                        <select id="ambito" name="ambito" class="form-control" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="personal">Uso personal</option>
+                            <option value="hogar">Hogar</option>
+                            <option value="pequena_empresa">Pequeña empresa</option>
+                            <option value="mediana_empresa">Mediana empresa</option>
+                            <option value="gran_empresa">Gran empresa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="presupuesto">Presupuesto aproximado (opcional)</label>
+                        <input type="text" id="presupuesto" name="presupuesto" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion">Describe tu necesidad o proyecto</label>
+                        <textarea id="descripcion" name="descripcion" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Solicitar Asesoría</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/51987654321?text=Hola,%20necesito%20asesoría%20tecnológica" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer (igual al de soporte.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TECPCH</h3>
+                    <p>Soluciones tecnológicas integrales para particulares y empresas. Calidad, garantía y el mejor servicio.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="soporte.html">Soporte Técnico</a></li>
+                        <li><a href="instalacion.html">Instalación</a></li>
+                        <li><a href="asesoria.html">Asesoría</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Tecnología 123, Lima</li>
+                        <li><i class="fas fa-phone"></i> (01) 345-6789</li>
+                        <li><i class="fas fa-envelope"></i> info@tecpch.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TECPCH. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
